@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form>
+        Username:
+        <input type="text" id="user">
+        <span id="e1" style="color:red"></span>
+        <br><br>
+
+        Password:
+        <input type="password" id="pass">
+        <span id="e2" style="color:red"></span>
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <span id="e3" style="color:red"></span>
+        <br><br>
+
+        <button type="button" onclick="validate()">Submit</button>
+    </form>
+
+    <h3 id="result"></h3>
+
+    <script>
+        function validate() {
+
+            let a = document.getElementById("user").value;
+            let b = document.getElementById("pass").value;
+            let c = document.getElementById("email").value;
+
+            let x = 0;
+
+            document.getElementById("e1").innerHTML = "";
+            document.getElementById("e2").innerHTML = "";
+            document.getElementById("e3").innerHTML = "";
+            document.getElementById("result").innerHTML = "";
+
+            if (a == "") {
+                document.getElementById("e1").innerHTML = "Enter username";
+                x = 1;
+            }
+            else if (!/[A-Z]/.test(a)) {
+                document.getElementById("e1").innerHTML = "Must contain one capital letter";
+                x = 1;
+            }
+
+            if (b == "") {
+                document.getElementById("e2").innerHTML = "Enter password";
+                x = 1;
+            }
+            else if (b.length < 6) {
+                document.getElementById("e2").innerHTML = "Minimum 6 characters";
+                x = 1;
+            }
+
+            if (c == "") {
+                document.getElementById("e3").innerHTML = "Enter email";
+                x = 1;
+            }
+            else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) {
+                document.getElementById("e3").innerHTML = "Invalid email";
+                x = 1;
+            }
+
+            if (x == 0) {
+                document.getElementById("result").innerHTML = "Registration Successful!";
+                document.getElementById("result").style.color = "green";
+            }
+        }
+    </script>
+
+</body>
+</html>
